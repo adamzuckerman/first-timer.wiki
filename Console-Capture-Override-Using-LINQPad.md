@@ -1,5 +1,6 @@
 This is some test code I wrote to see if I could capture the `Console` output so that it could be logged to a file as well as being displayed on the console window.
 
+```c#
     private System.IO.TextWriter origConsoleOut = Console.Out;
     
     void Main()
@@ -33,14 +34,12 @@ This is some test code I wrote to see if I could capture the `Console` output so
     
     static void consoleWriter_WriteLineEvent(object sender, ConsoleWriterEventArgs e)
     {
-      //MessageBox.Show(e.Value, "WriteLine");
-      //e.Dump("WriteLineEvent");
+      // Do something with the data sent by the event
     }
     
     static void consoleWriter_WriteEvent(object sender, ConsoleWriterEventArgs e)
     {
-      //MessageBox.Show(e.Value, "Write");
-      //e.Dump("WriteEvent");
+      // Do something with the data sent by the event
     }
     
     public class ConsoleWriterEventArgs : EventArgs
@@ -80,3 +79,4 @@ This is some test code I wrote to see if I could capture the `Console` output so
       public event EventHandler<ConsoleWriterEventArgs> WriteEvent;
       public event EventHandler<ConsoleWriterEventArgs> WriteLineEvent;
     }
+```
